@@ -1,0 +1,168 @@
+:root {
+  --bg: #f3f4fb;
+  --card: #ffffff;
+  --text: #1c2030;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-dark: #4338ca;
+  --ok: #16a34a;
+  --danger: #dc2626;
+  --border: #e1e4ef;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  touch-action: manipulation;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 14px calc(110px + env(safe-area-inset-bottom));
+}
+
+header { text-align: center; margin-bottom: 18px; }
+header h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.02em; }
+header p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(40, 40, 90, .08);
+}
+
+.start {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--accent);
+}
+.start p { color: var(--muted); margin: 14px 0 22px; }
+
+/* Buttons */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn.primary:active { background: var(--accent-dark); }
+.btn.big { width: 100%; padding: 16px; font-size: 1.1rem; }
+.btn.grow { flex: 1; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Image stage */
+.stage {
+  position: relative;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(40, 40, 90, .12);
+  line-height: 0;
+}
+#canvas { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+
+.hl {
+  position: absolute;
+  pointer-events: auto;
+  padding: 0;
+  border: 1.5px solid rgba(79, 70, 229, .75);
+  background: rgba(79, 70, 229, .13);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.hl::after { content: ""; position: absolute; inset: -3px; }
+
+/* Inline editor on the image */
+.editor { position: absolute; pointer-events: auto; z-index: 5; line-height: normal; }
+.editor input {
+  width: 100%;
+  padding: 0 6px;
+  font-family: "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+  outline: none;
+}
+.editor-bar {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+.editor-bar button {
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: none;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+  cursor: pointer;
+}
+.editor-bar .ok { background: var(--ok); }
+.editor-bar .del { background: var(--danger); }
+.editor-bar .cancel { background: #4b5563; }
+
+/* Loading overlay */
+.busy {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, .85);
+  border-radius: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text);
+}
+.spinner {
+  width: 34px; height: 34px;
+  border: 4px solid #d9dbf5;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.bar { width: 60%; height: 8px; background: #e3e5f6; border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+
+.hint { text-align: center; color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+
+/* Bottom bar */
+.bottom-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .96);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
